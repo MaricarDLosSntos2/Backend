@@ -1,9 +1,10 @@
-import * as StudentController from '../controllers/StudentController.js';
 import express from 'express';
+import * as StudentController from '../controllers/StudentController.js';
+const studentRouters = express.Router();
 
-const StudentRouter = express.Router();
+studentRouters.get('/all', StudentController.fetchStudents);
+studentRouters.post('/new', StudentController.createStudent);
+studentRouters.put('/edit/:studentId', StudentController.editStudent);
+studentRouters.delete('/delete/:studentId', StudentController.deleteStudent);
 
-StudentRouter.get('/all', StudentController.fetchStudents);
-//bookRouter.post('new, Bookcontroller.createBook)
-
-export default StudentRouter;
+export default studentRouters;
