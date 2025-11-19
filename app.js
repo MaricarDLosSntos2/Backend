@@ -1,22 +1,29 @@
 import express from 'express';
 import 'dotenv/config.js';
-import bookRouters from './routers/bookRouters.js';
-import studentRouters from './routers/studentRouters.js';
-
+import studentRoutes from "./routers/StudentRouters.js";
+import bookRouters from './routers/BookRouters.js';
+import UserRoutes from "./routers/UserRoutes.js";
+import cors from "cors";
 
 const app = express();
 
-app.use(express.json());
-try{
-app.listen(process.env.PORT || 3000, () => {
-  console.log(`Listening to port ${process.env.PORT || 3000}...`);
+//middleware
+app.use(express.json())
+app.use(cors());
+
+app.use((req, res, next) => {
+  console.log(req.path, req.method);
+  next();
 });
 
-
-}catch(e) {
-    console.log(e); 
-
-}
-
+app.use('/student', studentRoutes);
 app.use('/book', bookRouters);
-app.use('/student', studentRouters);
+app.use('/user', UserRoutes)
+
+try{
+  app.listen(process.env.PORT || 3000, () => {
+    console.log('listening to port ${process.env.PORT || 3000}...');
+  })
+}catch(error){
+   console.log(error);
+}
